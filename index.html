@@ -8,29 +8,29 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Outfit',sans-serif}
 html,body{width:100%;height:100%;background:#fff}
 .wrap{width:100%;min-height:100vh;padding:3vh 5vw;display:flex;flex-direction:column;justify-content:center}
-.panel{background:#f9f9fa;border-radius:16px;padding:3vh 3vw;max-width:820px;margin:0 auto;width:100%}
+.panel{background:#f9f9fa;border-radius:clamp(10px,1.5vw,20px);padding:clamp(16px,3vh,40px) clamp(16px,3vw,48px);max-width:820px;margin:0 auto;width:100%}
 .top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:2vh}
-.label{background:#724b9e;color:#f9f9fa;font-size:clamp(11px,1.1vw,14px);font-weight:600;padding:5px 14px;border-radius:20px;letter-spacing:0.04em}
-.counter{font-size:clamp(12px,1.1vw,14px);color:#888}
-.qtext{font-size:clamp(16px,1.8vw,22px);font-weight:500;color:#1a1a1a;line-height:1.5;margin-bottom:2.5vh}
-.opts{display:flex;flex-direction:column;gap:clamp(8px,1.2vh,14px)}
-.opt{display:flex;align-items:center;gap:clamp(10px,1.2vw,16px);padding:clamp(10px,1.4vh,16px) clamp(12px,1.5vw,20px);border:1.5px solid #ddd;border-radius:10px;cursor:pointer;background:#fff;transition:all 0.15s}
+.label{background:#724b9e;color:#f9f9fa;font-size:clamp(10px,1.2vw,15px);font-weight:600;padding:clamp(4px,0.6vh,7px) clamp(10px,1.4vw,18px);border-radius:20px;letter-spacing:0.04em}
+.counter{font-size:clamp(10px,1.2vw,15px);color:#888}
+.qtext{font-size:clamp(14px,2vw,24px);font-weight:500;color:#1a1a1a;line-height:1.5;margin-bottom:2.5vh}
+.opts{display:flex;flex-direction:column;gap:clamp(6px,1.2vh,14px)}
+.opt{display:flex;align-items:center;gap:clamp(8px,1.2vw,16px);padding:clamp(8px,1.4vh,16px) clamp(10px,1.5vw,20px);border:1.5px solid #ddd;border-radius:clamp(6px,1vw,12px);cursor:pointer;background:#fff;transition:all 0.15s}
 .opt:hover{border-color:#9d78c4;background:#f7f4fc}
 .opt.sel{border-color:#724b9e;background:#f0ebf8}
 .opt.ok{border-color:#2e7d32;background:#e8f5e9}
 .opt.bad{border-color:#c62828;background:#ffebee}
 .opt.lock{cursor:default;pointer-events:none}
-.letter{width:clamp(24px,2.2vw,32px);height:clamp(24px,2.2vw,32px);border-radius:50%;border:1.5px solid #ccc;display:flex;align-items:center;justify-content:center;font-size:clamp(12px,1.2vw,15px);font-weight:600;color:#555;flex-shrink:0}
+.letter{width:clamp(22px,2.4vw,34px);height:clamp(22px,2.4vw,34px);border-radius:50%;border:1.5px solid #ccc;display:flex;align-items:center;justify-content:center;font-size:clamp(11px,1.2vw,16px);font-weight:600;color:#555;flex-shrink:0}
 .opt.sel .letter{border-color:#724b9e;color:#724b9e}
 .opt.ok .letter{border-color:#2e7d32;color:#fff;background:#2e7d32}
 .opt.bad .letter{border-color:#c62828;color:#fff;background:#c62828}
-.otext{font-size:clamp(13px,1.4vw,17px);color:#232323}
-.fb{margin-top:1.5vh;font-size:clamp(12px,1.2vw,15px);border-radius:8px;padding:0;max-height:0;overflow:hidden;transition:all 0.2s}
-.fb.show{padding:10px 14px;max-height:100px}
+.otext{font-size:clamp(12px,1.6vw,20px);color:#232323;line-height:1.4}
+.fb{margin-top:1.5vh;font-size:clamp(11px,1.2vw,16px);border-radius:8px;padding:0;max-height:0;overflow:hidden;transition:all 0.2s}
+.fb.show{padding:clamp(8px,1vh,12px) clamp(10px,1.2vw,16px);max-height:120px}
 .fb.ok{background:#e8f5e9;color:#1b5e20}
 .fb.bad{background:#ffebee;color:#b71c1c}
-.actions{margin-top:2vh;display:flex;gap:12px;flex-wrap:wrap}
-.btn{padding:clamp(8px,1vh,12px) clamp(16px,2vw,24px);border-radius:8px;font-size:clamp(13px,1.3vw,16px);font-family:'Outfit',sans-serif;cursor:pointer;border:none;font-weight:500;transition:all 0.15s}
+.actions{margin-top:2vh;display:flex;gap:clamp(8px,1vw,14px);flex-wrap:wrap}
+.btn{padding:clamp(8px,1vh,12px) clamp(14px,2vw,26px);border-radius:8px;font-size:clamp(12px,1.3vw,17px);font-family:'Outfit',sans-serif;cursor:pointer;border:none;font-weight:500;transition:all 0.15s}
 .btn-c{background:#724b9e;color:#fff}
 .btn-c:hover{background:#5c3a82}
 .btn-n{background:#f0ebf8;color:#724b9e;border:1.5px solid #724b9e}
@@ -78,7 +78,7 @@ html,body{width:100%;height:100%;background:#fff}
       </div>
       <div class="fb" id="f2"></div>
       <div class="actions">
-        <button class="btn btn-c" id="c2" onclick="chk(2,'D','Correct. _finalResult is valid — it starts with an underscore and contains only letters and no special characters.','Not quite. 2ndScore starts with a digit, total marks contains a space, and net#pay contains a special character. Only _finalResult is valid.')">Check answer</button>
+        <button class="btn btn-c" id="c2" onclick="chk(2,'D','Correct. _finalResult is valid. It starts with an underscore and contains only letters and no special characters.','Not quite. 2ndScore starts with a digit, total marks contains a space, and net#pay contains a special character. Only _finalResult is valid.')">Check answer</button>
         <button class="btn btn-r" id="rt" style="display:none" onclick="reset()">Try again</button>
       </div>
     </div>
